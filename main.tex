@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Directional certificates for planar first-passage percolation shapes},pdfauthor={Fırat Mıhcı},pdfsubject={Probability theory and formal verification}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\cl}{\mathcal D}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{\vspace{-1.4cm}\bfseries Directional certificates for planar\\first-passage percolation shapes}
+\author{F{\i}rat M{\i}hc{\i}\\[3pt]\small Independent Researcher}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which compact convex sets can occur as limit shapes for independent, identically distributed passage times on the square lattice? This paper gives a countable criterion in terms of the gauge of a proposed body. At each precision a single rational probability table must pass a finite box test and finitely many tests on families of walks. A common moment and small-time bound across precisions allows a single realizing law to be recovered by compactness. The proof allows an infinite mean for an individual edge. A Lean formalization derives the equivalence for the full planar growth region from an explicit form of the classical shape theorem. The criterion gives no stopping bound for an unsuccessful search.
+\par\smallskip\noindent\textit{AI disclosure.} F{\i}rat M{\i}hc{\i} directed the project. OpenAI Codex developed the mathematical argument, wrote the Lean proof and example code, ran the checks, assisted the literature review and drafted the manuscript.
+\end{abstract}
+
+\section{The inverse problem}
+Assign independent times with a common Borel law $\nu$ on $[0,\infty)$ to the undirected nearest-neighbour edges of $\Z^2$. Write $T(x,y)$ for the infimum of the times of finite walks between vertices $x,y$. For $y\in\R^2$ let $\lfloor y\rfloor$ denote coordinatewise rounding down. The occupied region is
+\[
+ A(t)=\{y\in\R^2:T(0,\lfloor y\rfloor)\le t\}.
+\]
+For four independent samples $t_i$ of law $\nu$, put $Y=\min_{1\le i\le4}t_i$. Call $\nu$ admissible if
+\[
+ \nu(\{0\})<1/2,\qquad \E_\nu Y^2<\infty.
+\]
+The threshold is the bond threshold of the square lattice \cite{kesten}. A body $C$ is realized if, for some admissible law, for every $0<a<1$, almost surely for all sufficiently large $t$,
+\begin{equation}\label{eq:shape}
+ (1-a)tC\ \subseteq\ A(t)\ \subseteq\ (1+a)tC .
+\end{equation}
+This is the planar case of question (2.12) in \cite{adh}, listed as problem 326 in the December 5 edition of ProofAtlas \cite{pa}.
+
+The classical shape theorem \cite{cd,adh} supplies a deterministic norm $\mu_\nu$ with the coordinate symmetries of the square. Its closed unit ball satisfies \eqref{eq:shape}. The inverse problem asks what can be inferred in the other direction from a proposed body alone.
+
+The present proof was developed independently. A subsequent literature check identified an earlier radial criterion \cite[Theorem 1.1]{li} that also uses discretization, rare crossings and compactness. Here the lower test uses the candidate gauge directly, and the upper test uses clipped minima over finite lists of walks.
+
+\section{Statement and finite data}\label{sec:test}
+Consider a compact convex set $C$ with $0$ in its interior, invariant under coordinate swaps and independent changes of sign. Failure of either geometric requirement rules out realization by the classical theorem and uniqueness of the limit in \eqref{eq:shape}. Set
+\[
+ h(x)=\inf\{s>0:x\in sC\},\qquad c_h=h(1,0).
+\]
+This gauge is a norm. Reflection and convexity give $h(x_1,0)\le h(x)$ by averaging reflected points. Interchanging the coordinates and applying the triangle inequality gives
+\begin{equation}\label{eq:bounds}
+ c_h\norm{x}\le h(x)\le 2c_h\norm{x}.
+\end{equation}
+The same bounds apply to any square-symmetric norm.
+
+\begin{theorem}\label{thm:main}
+The body $C$ is realized if and only if there is an integer $K\ge3$ such that for every integer $r\ge10$ there is a certificate as defined below. The same $K$ must work for all $r$. The table, box size and walks may depend on $r$.
+\end{theorem}
+
+\paragraph{Probability table.}
+For each $K$ consider the class $\cl_K$ of laws on $[0,\infty)$ satisfying
+\begin{equation}\label{eq:class}
+ \nu([0,1/K))\le 1/2-1/K,\qquad \E_\nu Y^2\le K.
+\end{equation}
+Choose an integer $n\ge1$ and define
+\[
+ d=\frac1{Kn},\qquad J=K^2n^5,\qquad N=2KJn^2.
+\]
+Choose a table $\eta$ in $\cl_K$ on $\{0,d,\ldots,Jd\}$ with masses in multiples of $1/N$. Both tests below use this same table, with independent labels on distinct undirected edges.
+
+\paragraph{Lower test.}
+Put $g=(1-1/r)h$ and $D=(2r+1)^2$. Choose an integer $L\ge1$. Partition $\Z^2$ into cells $C_i=Li+\{0,\ldots,L-1\}^2$. Let $W_i$ consist of the lattice points at sup distance at most $rL$ from $C_i$. Call $i$ bad if for some $u\in C_i$ and $\norm{v-u}=rL$,
+\[
+ T_{W_i}(u,v)\le g(v-u),
+\]
+where the subscript restricts all vertices of the walk to $W_i$. Require
+\begin{equation}\label{eq:lower}
+ \pr_\eta(0\text{ is bad})<(4D)^{-rD}.
+\end{equation}
+
+\paragraph{Upper tests.}
+Define $B(0)=1$ and $B(j+1)=4(B(j)+81^2K)$. For every $z\in\Z^2$ with $\norm z\le r$, choose a walk from $0$ to $z$ of length $j$, positive integers $m,H$, and a nonempty finite family $S$ of walks from $0$ to $mz$. Write $R_S$ for their minimum time, counting repeated edges with multiplicity. Require
+\begin{equation}\label{eq:upper}
+ \E_\eta\min\{H,R_S/m\}+B(j)/H<h(z)+1/r .
+\end{equation}
+The first walk only fixes the moment allowance. The other walks may leave the box of the lower test.
+
+Nonnegative edge times allow removal of loops. Thus the bad event can be tested on the finite set of simple walks in $W_0$. For either test, on the finite union $E$ of relevant edges, sum over assignments $s:E\to\operatorname{supp}\eta$ with weights $\prod_{e\in E}\eta(\{s(e)\})$. A repeated edge always uses the same label. These calculations involve finitely many values of $h$ and no infinite-volume time constant.
+
+\section{Compact classes and rational approximation}
+\begin{lemma}\label{lem:grid}
+The classes $\cl_K$ are weakly compact and exhaust all admissible laws. Every member of $\cl_K$ is the weak limit of a sequence of the tables in Section~\ref{sec:test} with the same $K$.
+\end{lemma}
+\begin{proof}
+The intervals $[0,1/K)$ decrease to $\{0\}$, which proves exhaustion together with the moment condition. The small-time constraint is closed by lower semicontinuity of the mass of a relatively open set. The moment constraint is closed by weak convergence of fourfold products and lower semicontinuity of the integral of a nonnegative continuous function. For $s>0$,
+\[
+ \nu((s,\infty))^4=\pr_\nu(Y>s)\le K/s^2.
+\]
+This gives tightness and hence compactness by Prokhorov's theorem.
+
+For $\nu\in\cl_K$ set $u_j=\nu([0,jd))$ and $v_j=\lceil Nu_j\rceil/N$ for $1\le j\le J$. Draw $U$ uniformly on $(0,1)$ and take $X$ to be the $\nu$-quantile of $U$. Let $X'$ be the largest $jd$ with $v_j<U$, or zero if there is none. Then $\pr(X'<jd)=v_j$ and $0\le X'\le X$ almost surely. The latter preserves the four-sample moment bound under independent copies. At $j=n$, the threshold $1/2-1/K$ is a multiple of $1/N$, so rounding cannot violate the first constraint in \eqref{eq:class}.
+
+Off the event $X>Jd$ and the union of $\{u_j<U\le v_j\}$, the discrepancy is at most $d$, up to a null set. Since $Jd=Kn^4$,
+\[
+ \pr(X-X'>d)\le (K/(Kn^4)^2)^{1/4}+J/N\le 2/n^2.
+\]
+The laws of $X'$ therefore converge weakly to $\nu$.
+\end{proof}
+
+\section{A lower bound from a single box}
+For this section let $\nu$ be any admissible law. Use the lower test with $\nu$ in place of $\eta$. Write $\mu=\mu_\nu$ and $c=g(1,0)$.
+
+\begin{lemma}\label{lem:lower}
+If \eqref{eq:lower} holds for some $L$, then $\mu\ge (1-5/r)h$. Conversely, if $h\le\mu$, then for every $r\ge10$ there is such an $L$. For fixed $r,L,h$ a strict pass persists under small weak perturbations of the law.
+\end{lemma}
+\begin{proof}
+Let $p$ be the bad-cell probability. Consider sequences of $k$ distinct cells starting at $0$ with successive index differences of sup norm at most $r$. There are at most $D^k$ such sequences. Color each index by its two residues modulo $2r+1$. Enlarged boxes of distinct cells of one color are disjoint, so their bad events are independent.
+
+If at least $k/r$ cells of a given sequence are bad, at least $k/(rD)$ bad cells have one color. A union bound over subsets of positions of one color, then over sequences, gives at most
+\[
+ (2D)^k p^{k/(rD)}\le 2^{-k}.
+\]
+By Borel--Cantelli, almost surely every sufficiently long sequence of this type has fewer than $k/r$ bad cells.
+
+Take any finite walk from $0$ to $x$. Starting at its current vertex, skip to its last visit to the current cell. From that departure point retain the segment up to the first vertex at sup distance $rL$. If there is no such vertex, stop. Otherwise restart at that vertex. Departure cells are distinct by the last-visit rule. The displacement of a retained segment has sup norm $rL$, so the next cell index changes by at most $r$. Every retained segment stays in the enlarged box of its departure cell.
+
+Suppose there are $k$ retained segments with displacements $d_i$, and put $S=\sum_i g(d_i)$. The omitted jumps within cells contribute at most $2cL(k+1)$ in norm, and the final remainder contributes at most $2crL$. By \eqref{eq:bounds},
+\[
+ kcrL\le S\le 2kcrL,\qquad
+ g(x)\le (1+2/r)S+2cL(1+r).
+\]
+Consequently $k$ grows uniformly over all such walks as $\norm{x}$ grows. Each good departure contributes at least $g(d_i)$ in time. For sufficiently distant $x$, the loss from bad departures is at most $2crL(k/r)\le 2S/r$. Omitted parts have nonnegative costs. Taking the infimum over walks, scaling along each lattice ray and using the classical time constant gives
+\[
+ \mu\ \ge\ \frac{1-2/r}{1+2/r}g\ \ge\ (1-4/r)(1-1/r)h
+ \ \ge\ (1-5/r)h .
+\]
+Homogeneity and continuity extend the comparison to the plane.
+
+For the converse, fix $r$ and suppose $h\le\mu$. The shape theorem implies that for every fixed $A>0$,
+\[
+ L^{-1}\max_{\norm v\le AL,\ v\in\Z^2}
+       |T(0,v)-\mu(v)|\ \longrightarrow\ 0\qquad\text{almost surely}.
+\]
+Indeed, the large-time inclusions bound the error outside a finite set by an arbitrarily small multiple of $\norm v$. The finite remainder divided by $L$ vanishes. By translation invariance the corresponding estimate from a deterministic moving start holds in probability.
+
+For fixed $\epsilon>0$, cover $C_0$ by a deterministic set of lattice net points of cardinality bounded independently of $L$, so each $u\in C_0$ is within $\epsilon L$ of some net point $w$ for large $L$. The preceding estimate, with $A$ large enough in terms of $r$, holds simultaneously from those net points in probability by a union bound. Replacing $u$ by $w$ changes $T(u,v)$ by at most $T(w,u)$ and $\mu(v-u)$ by at most $\mu(w-u)$. The total change is bounded by $4\mu(1,0)\epsilon L+o_{\pr}(L)$. Letting $\epsilon$ decrease to zero gives uniform error $o_{\pr}(L)$ for the tested pairs.
+
+For these pairs $\mu(v-u)-g(v-u)\ge\mu(v-u)/r\ge\mu(1,0)L$. Restriction to $W_0$ can only increase passage time. The bad probability tends to zero, so some $L$ works. Finally the event on nonnegative labels is a finite union of closed inequalities over simple walks. Weak convergence of the finite products and the closed-set inequality preserve the strict probability bound.
+\end{proof}
+
+\section{Upper bounds without a mean edge time}
+\begin{lemma}\label{lem:second}
+For $\nu\in\cl_K$, any walk of length $j$ from $0$ to $z$ and any integer $m\ge1$,
+\[
+ \E_\nu\left[(T(0,mz)/m)^2\right]\le B(j).
+\]
+\end{lemma}
+\begin{proof}
+For one horizontal edge there are four edge-disjoint routes of lengths $1,3,3,9$. Use the edge itself, the two unit-square detours, and the route from $(0,0)$ going one step left, two up, three right, two down and one left. Reflections and rotations handle the remaining orientations.
+
+For nonnegative numbers $\min(a,\sum_i b_i)\le\sum_i\min(a,b_i)$. Iteration bounds the cheapest route by a sum of $1\cdot3\cdot3\cdot9=81$ terms, each the minimum of four independent labels, one from each route. Cauchy--Schwarz gives a second moment at most $81^2 K$. Different terms can share edges. The triangle inequality for passage times and $(s+t)^2\le 2(s^2+t^2)$ yield the stated recursive bound for a walk of length $j$. Concatenate $m$ translated trips and apply the square-of-an-average inequality and stationarity. No independence of the trips is needed.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}
+For $\nu\in\cl_K$, a lattice point $z$ and a real $t$, there are data $j,m,H,S$ as in the upper test, with a walk of length $j$ to $z$, satisfying
+\[
+ \E_\nu\min\{H,R_S/m\}+B(j)/H<t
+\]
+if and only if $\mu_\nu(z)<t$. The strict condition is relatively open in $\cl_K$.
+\end{lemma}
+\begin{proof}
+Subadditivity and stationarity give $\E T(0,qy)/q\le\E T(0,y)$ for integers $q\ge1$. Fatou's lemma along the ray gives $\mu_\nu(y)\le\E T(0,y)$. Apply this to $y=mz$ and divide by $m$. With $X=T(0,mz)/m$ we obtain
+\[
+ \mu_\nu(z)\le \E X\le \E\min\{H,R_S/m\}+\E X^2/H,
+\]
+since $X\le R_S/m$ and $X\le\min(H,X)+X^2/H$. Lemma~\ref{lem:second} proves sufficiency.
+
+Conversely choose any walk to $z$. If $\mu_\nu(z)<t$, take $H$ so large that $\min(H,\mu_\nu(z))+B(j)/H<t$. By bounded convergence along the ray, for sufficiently large $m$ the inequality still holds with $\E\min(H,X)$ in place of $\min(H,\mu_\nu(z))$. At this fixed $m$, exhaust the countable collection of walks to $mz$ by increasing finite nonempty families. Their minima decrease to the infimum. Bounded convergence supplies a passing family. For fixed data the clipped cost is a bounded continuous function of finitely many nonnegative labels. Its expectation varies continuously under weak convergence, which proves openness.
+\end{proof}
+
+\begin{corollary}\label{cor:continuity}
+For fixed $z$, the function $\nu\mapsto\mu_\nu(z)$ is continuous on $\cl_K$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:upper} gives upper semicontinuity. For a fixed law $\nu$, take $h=\mu_\nu$ in Lemma~\ref{lem:lower}. For each $r$ a lower test passes throughout a neighbourhood of $\nu$, on which $\mu_{\nu'}(z)\ge(1-5/r)\mu_\nu(z)$. Letting $r$ tend to infinity gives lower semicontinuity.
+\end{proof}
+Continuity is known in greater generality \cite[Theorem 1.2 and Corollary 1.3]{garet}. The proof here records what the two tests imply directly.
+
+\section{One law for the whole body}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose first that $\nu$ realizes $C$. The shape limit is unique, hence $h=\mu_\nu$. Indeed, comparing the inner inclusion for one candidate with the outer inclusion for another gives $(1-a)C\subseteq (1+a)C'$ for each $a$, and closedness gives $C\subseteq C'$ as $a$ decreases to zero. Interchanging the candidates gives equality.
+
+Choose $K$ by Lemma~\ref{lem:grid}. Fix $r$. Lemma~\ref{lem:lower} gives a lower test at $\nu$ and Lemma~\ref{lem:upper} gives all upper tests at $\nu$ with thresholds $h(z)+1/r$. The strict inequalities hold simultaneously in a relative weak neighbourhood of $\nu$ because only finitely many targets are involved. By Lemma~\ref{lem:grid}, one table in this neighbourhood supplies the whole certificate.
+
+Conversely, assume a common $K$ works. Choose one passing table $\eta_r$ for each $r$. By compactness there is a subsequence $\eta_{r_i}$ converging weakly to a law $\nu\in\cl_K$. For every fixed $z\in\Z^2$ the tested square contains $z$ for all sufficiently large $i$. The two tests give
+\begin{equation}\label{eq:squeeze}
+ (1-5/r_i)h(z)\ \le\ \mu_{\eta_{r_i}}(z)\ <\ h(z)+1/r_i .
+\end{equation}
+Corollary~\ref{cor:continuity} gives $\mu_\nu(z)=h(z)$. The subsequence was chosen before fixing $z$, so the same law works on the entire lattice. Homogeneity extends equality to rational coordinates and continuity extends it to $\R^2$. Thus $C$ is the unit ball of $\mu_\nu$ and \eqref{eq:shape} holds.
+\end{proof}
+
+\paragraph{Example.}
+For $C=\{x:|x_1|+|x_2|\le1\}$ take $K=3$, $n=L=1$ and the law concentrated at $1$. The lower event is empty since every walk costs at least the sum of the absolute coordinate displacements. For a target $z$, use a coordinate walk of length $j=|z_1|+|z_2|$, set $m=1$, take that walk as the sole member of $S$, and put $H=2rB(j)$. The left side of \eqref{eq:upper} is at most $j+1/(2r)$. This proves the claim for every precision, including the target $z=0$ with the empty walk.
+
+For comparison, keep $K=3$ and $L=1$ and put mass $1/2$ on each of $1$ and $1.001$, a permitted table at $n=1000$. At $r=10$ every tested coordinate walk has length $j\le20$. The expected cost exceeds $j$ by $j/2000\le0.01$ and the allowance is $0.05$, so all $441$ tests pass. The lower event is still empty. At $r=100$, the corresponding single walk to $(100,100)$ already has excess $0.1$ before the allowance, larger than the tolerance $0.01$. This excludes that choice of walks at the finer level. Other certificates remain possible.
+
+\paragraph{Logical scope.}
+For a rational polygon passing the geometric checks each $h(z)$ is rational. The conditions on a supplied certificate $w$ can be checked by rational arithmetic. The resulting predicate has the form
+\[
+ \exists K\ge3\quad \forall r\ge10\quad \exists w\quad R(C,K,r,w).
+\]
+Here $w$ encodes finite data, including the chosen mesh and box sizes. There is no bound here on how long to search for $w$ at a failed level. The criterion leaves the square and disk questions undecided.
+
+\section{Formal verification}
+In the namespace \texttt{PolygonTests.Grid}, the Lean development \cite{code} proves
+\begin{quote}\small
+\begin{verbatim}
+theorem region_iff_test (base : CoxDurrett) (C : Set Plane)
+    (compact : IsCompact C) (cv : Convex R C) :
+    realRegionShape C <-> test C
+\end{verbatim}
+\end{quote}
+Here the display uses \texttt{R} for the real scalar field and the ASCII arrow for logical equivalence. The input \texttt{CoxDurrett} states that for every admissible law there is a continuous, positively homogeneous square-symmetric norm with the two eventual shape inclusions at lattice points. Its existence is taken from the literature. Continuity in the law and the inverse characterization are derived within the proof.
+
+The formal test reads an arbitrary candidate via
+\[
+ h_C(z)=\inf\{n/m:m,n\in\Z_{>0},\ mz/n\in C\}.
+\]
+It checks the lattice bounds, triangle inequality and scaling at natural multiples, and that $C$ is the closure of the points $z/n$ with $n>0$ and $h_C(z)\le n$. For the bodies of Section~\ref{sec:test} the profile equals the gauge by density of positive rationals. The closure check follows by shrinking boundary points toward the origin and approximating interior points by rational points.
+
+Two steps connect the lattice tests to \eqref{eq:shape}. First, for a rational point $z/n$ of a candidate satisfying lattice inclusions, compare its inner inclusion with the outer inclusion for the norm ball using $kz$ at time $kn/(1-a)$ with $k$ large. This puts $(1-a)z/((1+a)n)$ in the norm ball. Passing to the limit and using density gives uniqueness in both directions. In detail, comparison from the norm ball first gives a nonempty interior for the convex candidate, so that rational points in it are dense. Second,
+\[
+ |\mu(y)-\mu(\lfloor y\rfloor)|\le 2\mu(1,0).
+\]
+The inclusions at lattice points with tolerance $a/2$ thus imply those for the full region with tolerance $a$ once $t\ge4\mu(1,0)/a$ and the lattice inclusions hold. Restriction to lattice points gives the converse.
+
+\paragraph{Reproduction.}
+The \href{https://github.com/firatmihci/planar-fpp-certificates}{public repository} contains the sources, the build script, the exact arithmetic examples and a replay log. The proof is organized around \texttt{Recognition.lean} for the common law, \texttt{BallAudit.lean} for uniqueness and \texttt{RegionAudit.lean} for the planar conclusion.
+The verification uses Lean 4.36.0 and Mathlib 4.36.0. A separate replay with Nanoda checked 44,104 declarations including dependencies. The classical shape theorem and the critical threshold are external mathematical inputs. Lean uses abstract measures and integrals. The finite summation implementation in the examples has no separate formal correctness proof.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{adh} A. Auffinger, M. Damron and J. Hanson.
+\emph{50 Years of First-Passage Percolation}. University Lecture Series 68, American Mathematical Society, 2017.
+\href{https://arxiv.org/abs/1511.03262}{arXiv:1511.03262}. Numbering follows the preprint.
+\bibitem{cd} J. T. Cox and R. Durrett.
+Some limit theorems for percolation processes with necessary and sufficient conditions.
+\emph{Annals of Probability} \textbf{9} (1981), 583--603.
+\href{https://doi.org/10.1214/aop/1176994364}{doi:10.1214/aop/1176994364}.
+\bibitem{garet} O. Garet, R. Marchand, E. B. Procaccia and M. Th\'eret.
+Continuity of the time and isoperimetric constants in supercritical percolation.
+\href{https://arxiv.org/abs/1512.00742}{arXiv:1512.00742}.
+\bibitem{kesten} H. Kesten.
+The critical probability of bond percolation on the square lattice equals $1/2$.
+\emph{Communications in Mathematical Physics} \textbf{74} (1980), 41--59.
+\href{https://doi.org/10.1007/BF01197577}{doi:10.1007/BF01197577}.
+\bibitem{li} W. Li. \emph{Radial tests and interpolation for planar first-passage shapes}.
+Research draft, version 2, 11 December 2026.
+\href{https://github.com/VictorLiwentao/first-passage-shapes/tree/912139b0eec60475cbcad86ec3563b0e3517da30}{Manuscript and verification notes, revision 912139b}.
+\bibitem{code} F. M{\i}hc{\i}. \emph{Directional certificates for planar first-passage percolation shapes}.
+\href{https://github.com/firatmihci/planar-fpp-certificates/tree/23ed4317f9c685407e22f4f46136fab36d887ce7}{Lean sources, example programs and replay log, revision 23ed431}. 2026.
+\bibitem{pa} ProofAtlas.
+\href{https://www.proofatlas.ai/open-problems/\#problem-which-compact-convex-sets-are-realizable-as-limit-shapes-in-two-dimensional-first-passage-percolation}{Realizable limit shapes in two-dimensional first-passage percolation}.
+Open problems, 5 December 2026 edition, rank 326.
+\end{thebibliography}
+\end{document}
