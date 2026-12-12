@@ -3,6 +3,8 @@
 **Fırat Mıhcı** · Independent Researcher  
 **AI co-author of the repository** · OpenAI Codex
 
+[**Read the paper (PDF)**](Mihci-Planar-FPP.pdf) · [LaTeX source](main.tex) · [Lean theorem](lean/RegionAudit.lean) · [Verification log](verification.txt)
+
 This repository contains a Lean 4 proof of a countable characterization for the planar i.i.d. first-passage model in [ProofAtlas 326](https://www.proofatlas.ai/open-problems/#problem-which-compact-convex-sets-are-realizable-as-limit-shapes-in-two-dimensional-first-passage-percolation). The principal theorem takes the classical shape theorem as an explicit mathematical input. This is a research preprint for review. No claim of priority or peer acceptance is made.
 
 ## What the statement means
@@ -40,10 +42,12 @@ bash lean/verify.sh
 python3 -B checks/recognition.py
 ```
 
-The optional command `bash lean/verify.sh --independent` additionally needs `leanexport`, `leanchecker`, `leanchecker-paranoid` and `nanoda_bin` on PATH. [Recorded output](verification.txt) includes both the sample computations and the clean build. The 44,104 declarations checked in the export include dependencies, not 44,104 separate original theorems.
+The optional command `bash lean/verify.sh --independent` additionally needs `leanexport`, `leanchecker`, `leanchecker-paranoid` and `nanoda_bin` on PATH. [Recorded output](verification.txt) includes both the sample computations and the clean build. The 44,104 declarations checked in the export include dependencies.
 
-## Prior work and attribution
+## Related work
 
-The question appears in [Auffinger, Damron and Hanson, question (2.12)](https://arxiv.org/pdf/1511.03262v2#page=21). An earlier [draft by Wentao Li and ChatGPT](https://github.com/VictorLiwentao/first-passage-shapes/tree/912139b0eec60475cbcad86ec3563b0e3517da30) gives a related radial criterion for the same problem. The approaches share discretization, last visits, rare crossings and compactness. The present proof uses the contracted candidate gauge directly and clipped walk minima. It does not formalize the earlier paper's radial optimization or interpolation results.
+The question appears in [Auffinger, Damron and Hanson, question (2.12)](https://arxiv.org/pdf/1511.03262v2#page=21). The proof here was developed independently. A subsequent literature review located an [earlier radial criterion for the same question](https://github.com/VictorLiwentao/first-passage-shapes/tree/912139b0eec60475cbcad86ec3563b0e3517da30). Our tests use the contracted gauge directly and clipped walk minima.
+
+## Contributions
 
 Fırat Mıhcı directed the project and requested the checks and priority review. OpenAI Codex developed the mathematical argument, wrote the Lean formalization and example code, ran verification, assisted the literature search and drafted the paper. The AI credit here records the development process. The manuscript credits the tool in a disclosure and identifies the human author separately.
