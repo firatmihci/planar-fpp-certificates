@@ -1,0 +1,215 @@
+Diamond, r = 10 , labels = 1 , clear L=1 and 441 strict upper tests.
+Diamond, r = 25 , labels = 1 , clear L=1 and 2601 strict upper tests.
+Diamond, r = 10 , labels = 2 , clear L=1 and 441 strict upper tests.
+Grid exclusions and two-route exact expectation passed.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Checking Bounds.lean
+'PolygonTests.crossing' depends on axioms: [propext, Quot.sound]
+'PolygonTests.sandwich' depends on axioms: [propext, Quot.sound]
+'PolygonTests.badLoss' depends on axioms: [propext]
+'PolygonTests.skipped' depends on axioms: [propext]
+'PolygonTests.upperExample' does not depend on any axioms
+Checking LastVisit.lean
+'PolygonTests.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.indexStep' depends on axioms: [propext]
+Checking Rare.lean
+'PolygonTests.rare_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.ae_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Crossing.lean
+'PolygonTests.Walk.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.ae_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Independent.lean
+'PolygonTests.product_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grid.lean
+Checking Local.lean
+'PolygonTests.Grid.fast_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.good_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lattice.lean
+'PolygonTests.Grid.passage_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.ray_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OneBox.lean
+'PolygonTests.Grid.one_to_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.one_box_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Shape.lean
+'PolygonTests.Grid.uniform_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Net.lean
+'PolygonTests.Grid.fast_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Criterion.lean
+'PolygonTests.Grid.box_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Catalogue.lean
+'PolygonTests.Catalogue.Scheme.termination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Catalogue.Scheme.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Catalogue.Scheme.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Catalogue.fixed_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge.lean
+'PolygonTests.Grid.Inputs.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.Inputs.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.conditional_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Moment.lean
+Checking Box.lean
+'PolygonTests.Grid.Box.time_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.Box.time_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transfer.lean
+'PolygonTests.Grid.Box.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Truncation.lean
+'PolygonTests.Grid.continuous_box_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Simple.lean
+'PolygonTests.Grid.short_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.stable_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Upper.lean
+'PolygonTests.Grid.Family.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Vertices.lean
+'PolygonTests.Grid.Plan.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Refined.lean
+'PolygonTests.Grid.Model.terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.refined_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coupling.lean
+'PolygonTests.Grid.PairClose.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Classes.lean
+'PolygonTests.Grid.exhaustion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.class_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Products.lean
+'PolygonTests.Grid.continuous_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CompactLaw.lean
+'PolygonTests.Grid.compact_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Quantile.lean
+'PolygonTests.Grid.quant_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mesh.lean
+Checking Rounding.lean
+'PolygonTests.Grid.Mesh.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.Mesh.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tables.lean
+'PolygonTests.Grid.grids_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.Mesh.cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Density.lean
+'PolygonTests.Grid.grids_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Passage.lean
+Checking Fans.lean
+'PolygonTests.Grid.step_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ray.lean
+'PolygonTests.Grid.time_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.ray_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Routes.lean
+'PolygonTests.Grid.shape_le_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Short.lean
+'PolygonTests.Grid.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Directions.lean
+'PolygonTests.Grid.Limits.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Recognition.lean
+'PolygonTests.Grid.recognition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Plane.lean
+'PolygonTests.Grid.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.plane_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UnitBall.lean
+'PolygonTests.Grid.unit_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonTests.Grid.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Classical.lean
+'PolygonTests.Grid.planar_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking All.lean
+PolygonTests.Grid.box_iff {Ω : Type} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {X : PolygonTests.Grid.Edge → Ω → ℝ}
+  {M g : PolygonTests.Grid.V → PolygonTests.Grid.V → ℝ} {c d : ℝ} (hi : ProbabilityTheory.iIndepFun X μ)
+  (hm : ∀ (e : PolygonTests.Grid.Edge), Measurable (X e))
+  (iid : ∀ (e f : PolygonTests.Grid.Edge), MeasureTheory.Measure.map (X e) μ = MeasureTheory.Measure.map (X f) μ)
+  (nn : ∀ᵐ (ω : Ω) ∂μ, ∀ (e : PolygonTests.Grid.Edge), 0 ≤ X e ω) (shape : PolygonTests.Grid.ShapeAtZero μ X M)
+  (Mnorm : PolygonTests.Grid.Gauge M c) (Minv : ∀ (x y v : PolygonTests.Grid.V), M (x - v) (y - v) = M x y)
+  (gnorm : PolygonTests.Grid.Gauge g d) (ginv : ∀ (x y v : PolygonTests.Grid.V), g (x - v) (y - v) = g x y) :
+  (∀ (z : PolygonTests.Grid.V), g 0 z ≤ M 0 z) ↔ PolygonTests.Grid.BoxTests μ X g
+PolygonTests.Grid.conditional_classification {Law : ℕ → Type} {W : Type} [(k : ℕ) → TopologicalSpace (Law k)]
+  [∀ (k : ℕ), CompactSpace (Law k)] [∀ (k : ℕ), FirstCountableTopology (Law k)]
+  (I : (k : ℕ) → PolygonTests.Grid.Inputs (Law k) W) (C : PolygonTests.Grid.V → ℝ) :
+  (∃ k, 3 ≤ k ∧ ∃ ν, (I k).M ν 0 = C) ↔
+    ∃ k, 3 ≤ k ∧ ∀ (r : ℕ) (hr : 10 ≤ r), ∃ H ∈ (I k).scheme.catalogue r hr, PolygonTests.Catalogue.Fits r C H
+PolygonTests.Grid.class_characterization {W : Type} (compact : ∀ (k : ℕ), CompactSpace (PolygonTests.Grid.Laws k))
+  (J : (k : ℕ) → PolygonTests.Grid.ClassData W k) (C : PolygonTests.Grid.V → ℝ) :
+  PolygonTests.Grid.realized C ↔
+    ∃ k, ∀ (r : ℕ) (hr : 10 ≤ r), ∃ H ∈ (J k).toModel.toInputs.scheme.catalogue r hr, PolygonTests.Catalogue.Fits r C H
+PolygonTests.Grid.recognition {G : PolygonTests.Grid.V → PolygonTests.Grid.V → ℝ} {d : ℝ}
+  (classicalShape : PolygonTests.Grid.ClassicalShape) (g : PolygonTests.Grid.Gauge G d)
+  (inv : PolygonTests.Grid.Invariant G) : PolygonTests.Grid.realized (G 0) ↔ PolygonTests.Grid.passAll G
+PolygonTests.Grid.classification (base : PolygonTests.Grid.FPPShape) (C : Set PolygonTests.Grid.Plane) :
+  PolygonTests.Grid.limitShape C ↔ PolygonTests.Grid.test C
+def PolygonTests.Grid.FPPShape : Prop :=
+∀ (ν : MeasureTheory.ProbabilityMeasure ℝ),
+  PolygonTests.Grid.admissible ν →
+    ∃ F,
+      PolygonTests.Grid.radial F ∧
+        PolygonTests.Grid.Gauge (PolygonTests.Grid.onGrid F) (F (1, 0)) ∧
+          PolygonTests.Grid.ShapeAtZero (↑(PolygonTests.Grid.city ν)) PolygonTests.Grid.weights
+            (PolygonTests.Grid.onGrid F)
+def PolygonTests.Grid.limitShape : Set PolygonTests.Grid.Plane → Prop :=
+fun C =>
+  ∃ ν,
+    PolygonTests.Grid.admissible ν ∧
+      ∃ F,
+        PolygonTests.Grid.radial F ∧
+          C = PolygonTests.Grid.unitSet F ∧
+            ∀ (z : PolygonTests.Grid.V),
+              ∀ᵐ (x : PolygonTests.Grid.Env) ∂↑(PolygonTests.Grid.city ν),
+                Filter.Tendsto (fun n => PolygonTests.Grid.timeTo (n • z) x / ↑n) Filter.atTop
+                  (nhds (F (PolygonTests.Grid.lattice z)))
+def PolygonTests.Grid.test : Set PolygonTests.Grid.Plane → Prop :=
+fun C =>
+  C = PolygonTests.Grid.body (PolygonTests.Grid.profile C) ∧
+    PolygonTests.Grid.Gauge (PolygonTests.Grid.fromOrigin (PolygonTests.Grid.profile C))
+        (PolygonTests.Grid.profile C (1, 0)) ∧
+      PolygonTests.Grid.passAll (PolygonTests.Grid.fromOrigin (PolygonTests.Grid.profile C))
+def PolygonTests.Grid.Certifies : ℕ → ℕ → (PolygonTests.Grid.V → PolygonTests.Grid.V → ℝ) → Prop :=
+fun k r G =>
+  ∃ n,
+    0 < n ∧
+      ∃ η ∈ PolygonTests.Grid.grids k n,
+        PolygonTests.Grid.Clear η G r ∧ ∀ z ∈ PolygonTests.Grid.moves r 0, PolygonTests.Grid.Short η z (G 0 z + 1 / ↑r)
+PolygonTests.Grid.planar_classification (shape : PolygonTests.Grid.CoxDurrett) (C : Set PolygonTests.Grid.Plane) :
+  PolygonTests.Grid.limitShape C ↔ PolygonTests.Grid.test C
+def PolygonTests.Grid.CoxDurrett : Prop :=
+∀ (ν : MeasureTheory.ProbabilityMeasure ℝ),
+  PolygonTests.Grid.admissible ν → ∃ F, PolygonTests.Grid.SquareNorm F ∧ PolygonTests.Grid.LargeBalls ν F
+def PolygonTests.Grid.LargeBalls : MeasureTheory.ProbabilityMeasure ℝ → (PolygonTests.Grid.Plane → ℝ) → Prop :=
+fun ν F =>
+  ∀ (a : ℝ),
+    0 < a →
+      a < 1 →
+        ∀ᵐ (x : PolygonTests.Grid.Env) ∂↑(PolygonTests.Grid.city ν),
+          ∃ t₀,
+            0 < t₀ ∧
+              ∀ (t : ℝ),
+                t₀ ≤ t →
+                  ∀ (z : PolygonTests.Grid.V),
+                    (F (PolygonTests.Grid.lattice z) ≤ (1 - a) * t → PolygonTests.Grid.timeTo z x ≤ t) ∧
+                      (PolygonTests.Grid.timeTo z x ≤ t → F (PolygonTests.Grid.lattice z) ≤ (1 + a) * t)
+Checking BallAudit.lean
+'PolygonTests.Grid.growing_iff_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolygonTests.Grid.growing_iff_test (base : CoxDurrett) (C : Set Plane) (compact : IsCompact C) (cv : Convex ℝ C) :
+  growingShape C ↔ test C
+Checking RegionAudit.lean
+'PolygonTests.Grid.region_iff_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolygonTests.Grid.region_iff_test (base : CoxDurrett) (C : Set Plane) (compact : IsCompact C) (cv : Convex ℝ C) :
+  realRegionShape C ↔ test C
+def PolygonTests.Grid.realRegionShape : Set Plane → Prop :=
+fun C => ∃ ν, admissible ν ∧ regionLimit ν C
+def PolygonTests.Grid.regionLimit : ProbabilityMeasure ℝ → Set Plane → Prop :=
+fun ν C =>
+  ∀ (a : ℝ),
+    0 < a →
+      a < 1 →
+        ∀ᵐ (x : Env) ∂↑(city ν),
+          ∃ T,
+            0 < T ∧
+              ∀ (t : ℝ),
+                T ≤ t →
+                  ∀ (y : Plane),
+                    (scaledPoint y ((1 - a) * t) ∈ C → y ∈ occupied t x) ∧
+                      (y ∈ occupied t x → scaledPoint y ((1 + a) * t) ∈ C)
+Checking exported declarations
+Lean default kernel accepts the solution
+Lean default kernel accepts the solution
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 44104 declarations with no errors
+Verification complete.
