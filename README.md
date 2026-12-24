@@ -5,7 +5,7 @@
 
 [**Read the paper (PDF)**](Mihci-Planar-FPP.pdf) · [LaTeX source](main.tex) · [Lean theorem](lean/RegionAudit.lean) · [Verification log](verification.txt)
 
-This repository contains a Lean 4 proof of a countable characterization for the planar i.i.d. first-passage model in [ProofAtlas 326](https://www.proofatlas.ai/open-problems/#problem-which-compact-convex-sets-are-realizable-as-limit-shapes-in-two-dimensional-first-passage-percolation). The principal theorem takes the classical shape theorem as an explicit mathematical input. This is a research preprint for review. No claim of priority or peer acceptance is made.
+This repository contains a Lean 4 proof of a countable characterization for the planar i.i.d. first-passage model in [ProofAtlas 326](https://www.proofatlas.ai/open-problems/#problem-which-compact-convex-sets-are-realizable-as-limit-shapes-in-two-dimensional-first-passage-percolation). The principal theorem takes the classical shape theorem as an explicit mathematical input. This is a research preprint for review. It has not been refereed and no human expert has checked it. No claim of priority is made.
 
 ## What the statement means
 
@@ -50,4 +50,4 @@ The question appears in [Auffinger, Damron and Hanson, question (2.12)](https://
 
 ## Contributions
 
-Fırat Mıhcı directed the project and requested the checks and priority review. OpenAI Codex developed the mathematical argument, wrote the Lean formalization and example code, ran verification, assisted the literature search and drafted the paper. The AI credit here records the development process. The manuscript credits the tool in a disclosure and identifies the human author separately.
+Fırat Mıhcı selected the problem, set the direction of the work and its mathematical architecture, and directed the verification, which was carried out in Lean 4 and by AI checks. The author also requested the priority review. OpenAI Codex developed the mathematical argument, wrote the Lean formalization and example code, ran verification, assisted the literature search and drafted the paper. The AI credit here records the development process. The manuscript credits the tool in a disclosure and identifies the human author separately.
