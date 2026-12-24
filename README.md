@@ -1,6 +1,6 @@
 # Directional certificates for planar first-passage percolation shapes
 
-**Fırat Mıhcı** · Independent Researcher  
+**Fırat Mıhcı** · Mihci AI Studios LLC  
 **AI co-author of the repository** · OpenAI Codex
 
 [**Read the paper (PDF)**](Mihci-Planar-FPP.pdf) · [LaTeX source](main.tex) · [Lean theorem](lean/RegionAudit.lean) · [Verification log](verification.txt)
